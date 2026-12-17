@@ -1,115 +1,15 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ca">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Radiografia: on perds diners — SolutionPartner.AI</title>
-<link rel="icon" type="image/png" href="logo.png">
-<script src="https://cdn.tailwindcss.com"></script>
-<script>tailwind.config={theme:{extend:{colors:{spai:'#0b1d32',gold2:'#e7c47d'}}}};</script>
-<style>body{font-family:ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;}</style>
+<title>Mini-auditoria gratuïta · SolutionPartner.AI</title>
+<link rel="canonical" href="https://solutionpartner.ai/ca/mini-auditoria/">
+<script>location.replace("https://solutionpartner.ai/ca/mini-auditoria/" + location.search + location.hash);</script>
+<meta http-equiv="refresh" content="0; url=https://solutionpartner.ai/ca/mini-auditoria/">
+<style>body{font-family:system-ui,sans-serif;background:#0B1D32;color:#fff;min-height:90vh;display:grid;place-items:center;text-align:center;padding:24px}a{color:#E7C47D}</style>
 </head>
-<body class="bg-slate-50 text-spai">
-
-<nav class="bg-spai text-white py-4">
-  <div class="max-w-6xl mx-auto px-4 flex items-center gap-3">
-    <img src="logo.png" class="h-10" alt="SolutionPartner">
-    <span class="font-semibold tracking-wide">AI STRATEGY <span class="text-gold2">&amp;</span> AUTOMATION · <span class="text-gold2">SolutionPartner</span>.AI</span>
-  </div>
-</nav>
-
-<header class="bg-gradient-to-br from-spai to-slate-800 text-white text-center px-4 py-12">
-  <div class="max-w-4xl mx-auto">
-    <span class="inline-block bg-gold2 text-spai text-xs font-bold px-3 py-1 rounded-full mb-4 tracking-wide">RADIOGRAFIA GRATUÏTA · ON PERDS DINERS</span>
-    <h1 class="text-4xl md:text-5xl font-extrabold leading-tight">El teu sector <span class="text-gold2">creix</span>, però tu <span class="text-red-400">perds diners cada mes</span> en tasques manuals</h1>
-    <p class="mt-4 text-slate-300 text-lg max-w-2xl mx-auto">Selecciona el teu sector i veu, amb dades reals, on se't van els diners — i què podries recuperar amb automatitzacions.</p>
-  </div>
-</header>
-
-<section class="max-w-6xl mx-auto px-4 py-8">
-  <div id="selectores" class="flex flex-wrap gap-2 justify-center"></div>
-</section>
-
-<section id="contingut" class="max-w-6xl mx-auto px-4 pb-10"></section>
-
-<section class="bg-spai text-white text-center py-12 px-4">
-  <div class="max-w-3xl mx-auto">
-    <h2 class="text-3xl font-extrabold">Vols veure la radiografia completa del teu negoci?</h2>
-    <p class="mt-3 text-slate-300">Anàlisi detallada dels teus processos, els costos reals de les tasques manuals, i un pla d'automatitzacions amb retorn.</p>
-    <div class="mt-6 flex flex-wrap gap-3 justify-center">
-      <a href="#demo" class="bg-gold2 text-spai font-bold px-6 py-3 rounded-xl hover:opacity-90 transition">Demanar la radiografia completa →</a>
-    </div>
-  </div>
-</section>
-
-<section class="max-w-xl mx-auto px-4 py-12" id="demo">
-  <div class="bg-white rounded-2xl shadow-lg p-8 border border-slate-200">
-    <span class="inline-block bg-gold2 text-spai text-xs font-bold px-3 py-1 rounded-full mb-2">GRATUÏT · SENSE COMPROMÍS</span>
-    <h2 class="text-2xl font-extrabold">Rep la radiografia completa del teu negoci</h2>
-    <p class="text-slate-500 text-sm mt-1 mb-5">On perds diners, què pots automatitzar i quin retorn tindries.</p>
-    <form onsubmit="return capturaLead(event)">
-      <div class="grid gap-3">
-        <input name="empresa" placeholder="Nom de l'empresa" required class="border-2 border-slate-200 rounded-lg px-4 py-2.5 focus:border-gold2 outline-none">
-        <input name="nom" placeholder="Persona de contacte" required class="border-2 border-slate-200 rounded-lg px-4 py-2.5 focus:border-gold2 outline-none">
-        <input name="sector" placeholder="Sector" required class="border-2 border-slate-200 rounded-lg px-4 py-2.5 focus:border-gold2 outline-none">
-        <input name="email" type="email" placeholder="Correu electrònic" required class="border-2 border-slate-200 rounded-lg px-4 py-2.5 focus:border-gold2 outline-none">
-        <button class="bg-spai text-white font-bold py-3 rounded-xl hover:bg-slate-800 transition mt-1">M'obtenir la radiografia →</button>
-      </div>
-      <p class="text-xs text-slate-400 mt-3 text-center">Dades tractades segons RGPD.</p>
-    </form>
-    <div id="ok" class="hidden mt-4 bg-emerald-50 border border-emerald-300 text-emerald-700 font-semibold rounded-lg p-4 text-center">✓ Rebut! Et preparem la radiografia aviat.</div>
-  </div>
-</section>
-
-<footer class="bg-slate-800 text-slate-400 text-center py-5 text-sm">© 2026 SolutionPartner.AI · AI Strategy &amp; Automation</footer>
-
-<script>
-const SEC = {"retail": {"nom": "Botigues i comerç", "kpis": [["Facturació Caprabo 2025", "822 M€", "Expansión 2026"], ["Dotació comerç alimentació", "2,2 locals/1.000 hab", "Mercasa/INE"], ["E-commerce català", "consolidat", "savills/Tracxn 2025"]], "dolors": [{"t": "Estoc i comandes", "v": "Vens el que no tens, compres el que sobra", "p": "Errors d'estoc i comandes perdudes cada setmana", "e": "Control d'estoc en Excel i paper"}, {"t": "Clients sense resposta", "v": "Cada client que no reps és una venda perduda", "p": "Respostes lentes quan et truquen o escriuen", "e": "Sense seguiment automàtic de clients"}, {"t": "Facturació manual", "v": "Cobraments que es dilaten", "p": "Cobra tard perquè el recordatori depèn de la memòria", "e": "Facturació manual"}]}, "dental": {"nom": "Clíniques dentals", "kpis": [["Facturació sector odontològic", "8.000 M€", "IDIS 2025"], ["Cadenes marquistes dentals", "1.305 M€", "DBK 2024"], ["Clíniques dentals Espanya", "~22.973", "REGCESS"]], "dolors": [{"t": "No-shows i agenda buida", "v": "Cada cita perduda és un dinar buit", "p": "Citacions que s'obliden sense avís", "e": "Sense record automàtic de cita"}, {"t": "Historial clínic", "v": "Repetir dades a cada visita", "p": "Notes lliures, sense historial estàndard", "e": "Sense registre central de cada pacient"}, {"t": "Facturació i saldos", "v": "Cobraments pendents no reclamats", "p": "Saldos que es queden sense perseguir", "e": "Facturació i cobros manual"}]}, "veterinaria": {"nom": "Veterinària", "kpis": [["Mercat global animal health", "40-74 Bn USD", "IMARC 2025"], ["Medicina veterinària global", "46 Bn USD", "MRF 2025"], ["Europa quota mercat global", "25,8%", "IMARC 2025"]], "dolors": [{"t": "Agenda plena de no-shows", "v": "Cada cita no assistida és una hola buida", "p": "Citacions que s'obliden", "e": "Sense recordatoris automàtics"}, {"t": "Historial clínic repetit", "v": "Hores re-escrivint dades", "p": "Notes lliures per a cada animal", "e": "Sense registre central"}, {"t": "Calendari de vacunacions", "v": "Medicaments caducats i records manuals", "p": "Vaccunes que s'obliden de posar", "e": "Estoc a ull, sense mínims"}]}, "restauracio": {"nom": "Restaurants i bars", "kpis": [["Facturació restauració 2025", "+3,1%", "Anuario Hostelería 2025"], ["Mercat de restaurants", "30.800 M€", "DBK/INFORMA 2025"], ["Rentabilitat restauració 2025", "-0,9%", "Anuario Hostelería 2025"]], "dolors": [{"t": "No-shows i taules buides", "v": "Cada taula buida et costa la venda", "p": "2-3% de reserves es perden sense confirmació", "e": "Reserves sense confirmar ni record automàtic"}, {"t": "Comandes a mà", "v": "Errors de comanda i estoc malbaratat", "p": "10-30 min/dia en passar comandes", "e": "Comandes per telèfon i paper"}, {"t": "Facturació manual", "v": "Cobraments lents i morositat", "p": "Cobra tard perquè el recordatori depèn de la memòria", "e": "Factures i cobraments sense seguiment"}]}, "serveis_legals": {"nom": "Assessories i despatxos", "kpis": [["Mercat legal europeu 2025", "241-258 Bn USD", "MarketLine 2025"], ["Assessories a Catalunya", "10.688 empreses", "INE DIRCE 2025"], ["Europa quota mercat legal", "27,2%", "MarketLine 2025"]], "dolors": [{"t": "Documentació dispersa", "v": "Hores a recollir papers dels clients", "p": "8-15 h/mes en recollir documents per correu/WhatsApp", "e": "Sense canal únic de recepció"}, {"t": "Cobraments lents", "v": "Despatxos amb morositat acumulada", "p": "Factures que s'obliden de perseguir", "e": "Seguiment de cobro manual"}, {"t": "Presentacions a mà", "v": "Errades i hores a re-contar dades", "p": "Errades en els models trimestrals", "e": "Càlculs copiats entre hojas"}]}, "construccio": {"nom": "Construcció i reformes", "kpis": [["Creixement construcció 2026", "+3,2%", "ITeC"], ["Dèficit habitatge Catalunya", "49.500", "Cambra Contractistes"], ["Marge típic reformes pimes", "8-15%", "estimat sectorial"]], "dolors": [{"t": "Pressupostos sense costos reals", "v": "Marges que desapareixen", "p": "Pressupostos calculats a ull", "e": "Sense control d'hores ni materials"}, {"t": "Planificació en paper", "v": "Retards i conflictes d'obra", "p": "Planificació a la memòria", "e": "Sense quadre d'obra"}, {"t": "Certificacions i cobros", "v": "Cobres tard de les obres fetes", "p": "Certificacions i cobros a mà", "e": "Seguiment manual de cobros"}]}, "bellesa": {"nom": "Perruqueries i estètica", "kpis": [["Sector bellesa Espanya", "en creixement", "estimat sectorial"], ["Reserves perdudes per trucades", "freqüents", "estimat sectorial"], ["No-shows (cites no assistides)", "fins a 30%", "estimat sectorial"]], "dolors": [{"t": "Agenda plena de no-shows", "v": "Cada cita perduda és una hola buida", "p": "Citacions que s'obliden", "e": "Sense record automàtic"}, {"t": "Reserves per trucada", "v": "Perds reserves quan no contestes", "p": "Trucades a hores punta sense resposta", "e": "Sense reserva online 24/7"}, {"t": "Màrqueting manual", "v": "Clients que no tornen", "p": "No recordes als clients que tornin", "e": "Sense seguiment automàtic"}]}};
-
-function renderSector(s){
-  const d = SEC[s];
-  let html = '<h2 class="text-2xl md:text-3xl font-extrabold text-center mt-2 mb-6">' + d.nom + ' · <span class="text-slate-500">on perds diners</span></h2>';
-  html += '<div class="grid md:grid-cols-3 gap-4 mb-8">';
-  d.kpis.forEach(k=>{
-    html += '<div class="bg-white rounded-2xl shadow border border-slate-200 p-5 text-center">'
-      + '<div class="text-2xl md:text-3xl font-extrabold text-spai">'+k[1]+'</div>'
-      + '<div class="text-sm font-medium text-slate-600 mt-1">'+k[0]+'</div>'
-      + '<div class="text-xs text-slate-400 mt-1">'+k[2]+'</div></div>';
-  });
-  html += '</div>';
-  html += '<div class="grid md:grid-cols-3 gap-5">';
-  d.dolors.forEach(dol=>{
-    html += '<div class="bg-white rounded-2xl shadow border border-slate-200 p-6 flex flex-col">'
-      + '<div class="w-11 h-11 rounded-xl bg-red-100 text-red-600 flex items-center justify-center text-2xl font-black mb-3">€</div>'
-      + '<h3 class="font-bold text-lg">'+dol.t+'</h3>'
-      + '<p class="text-red-600 font-extrabold text-xl mt-1">'+dol.v+'</p>'
-      + '<p class="text-slate-600 text-sm mt-3 flex-1">'+dol.p+'</p>'
-      + '<p class="text-xs text-slate-400 border-t border-slate-100 pt-2 mt-3">Causa: '+dol.e+'</p></div>';
-  });
-  html += '</div>';
-  html += '<div class="text-center mt-8"><a href="#demo" class="inline-block bg-spai text-white font-bold px-7 py-3.5 rounded-xl hover:bg-slate-800 transition shadow">Vull la meva radiografia completa →</a></div>';
-  document.getElementById('contingut').innerHTML = html;
-}
-
-const sels = Object.keys(SEC);
-const sb = document.getElementById('selectores');
-sels.forEach((s,i)=>{
-  const b=document.createElement('button');
-  b.textContent=SEC[s].nom;
-  b.className='px-5 py-2.5 rounded-xl font-semibold transition border-2 '+(i===0?'bg-spai text-white border-spai':'bg-white border-slate-200 text-spai hover:border-spai');
-  b.onclick=()=>{renderSector(s);sb.querySelectorAll('button').forEach(x=>x.className='px-5 py-2.5 rounded-xl font-semibold transition border-2 bg-white border-slate-200 text-spai hover:border-spai');b.className='px-5 py-2.5 rounded-xl font-semibold transition border-2 bg-spai text-white border-spai';};
-  sb.appendChild(b);
-});
-renderSector(sels[0]);
-
-async function capturaLead(e){e.preventDefault();
-  const f=e.target, d=Object.fromEntries(new FormData(f).entries());
-  d.origen="landing radiografia"; d.kind="lead";
-  let ok=false;
-  try{const r=await fetch('/lead',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)});ok=r.ok;}catch(err){ok=false;}
-  document.getElementById('ok').classList.remove('hidden');
-  f.style.display='none';return false;
-}
-</script>
+<body>
+<p>Aquesta pàgina s'ha mogut.<br><a href="https://solutionpartner.ai/ca/mini-auditoria/">Mini-auditoria gratuïta a solutionpartner.ai →</a></p>
 </body>
 </html>
